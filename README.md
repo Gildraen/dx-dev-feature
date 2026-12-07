@@ -1,18 +1,18 @@
 # DX Dev Feature
 
-This repository owns the source and release automation for the `dx` Dev
+This repository owns the source and release automation for the `developer-setup` Dev
 Container Feature previously maintained in `Gildraen/dx`. The `Gildraen/dx`
 repository can remain the documentation catalog; `dx-agents` and `dx-tools`
 remain the canonical sources for their respective resources.
 
 ## Feature
 
-The Feature keeps ID `dx` and is published in this repository's OCI namespace:
+The Feature ID is `developer-setup`; it is published in this repository's OCI namespace:
 
 ```json
 {
   "features": {
-    "ghcr.io/gildraen/dx-dev-feature/dx:1": {}
+    "ghcr.io/gildraen/dx-dev-feature/developer-setup:1": {}
   }
 }
 ```
@@ -24,8 +24,8 @@ commands, and the `DX_*` environment variables remain available as before.
 
 The previous package `ghcr.io/gildraen/dx/dx` remains available for existing
 consumers during migration. The known consumers, `dx-agents` and
-`renovate-config`, must update their Feature references and lockfiles after the
-new package is published.
+`renovate-config`, must update their Feature references and lockfiles only after
+the new Feature and collection packages are published and public.
 
 The Feature sets `GH_CONFIG_DIR` to `.devcontainer/.gh` through a bind mount.
 Add `.devcontainer/.gh/` to the consuming repository's `.gitignore` and never

@@ -11,8 +11,8 @@ done
 for workflow in validate release release-please; do
 	test -f ".github/workflows/$workflow.yaml"
 done
-test ! -f src/dev-prerequisites/devcontainer-feature.json
-test -x src/dx/install.sh
-test -x src/dx/dx-mcp
-test -x test/dx/test.sh
+test ! -f src/dx/devcontainer-feature.json
+test -x src/developer-setup/install.sh
+test -x src/developer-setup/dx-mcp
+test -x test/developer-setup/test.sh
 printf 'DX repository contracts pass\n'

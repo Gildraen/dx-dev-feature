@@ -14,7 +14,7 @@ tasks:
     desc: Validate repository files, scripts, and workflows.
     cmds:
       - node scripts/validate-contract.mjs
-      - bash -n src/dx/install.sh src/dx/dx-mcp test/dx/test.sh scripts/feature-test.sh tests/*.sh
+      - bash -n src/developer-setup/install.sh src/developer-setup/dx-mcp test/developer-setup/test.sh scripts/feature-test.sh tests/*.sh
       - bash scripts/validate-workflows.sh
       - task --taskfile Taskfile.yml --list >/dev/null
 

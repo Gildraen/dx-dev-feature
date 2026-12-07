@@ -2,12 +2,12 @@ import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 
 const readJson = async (path) => JSON.parse(await readFile(path, "utf8"));
-const feature = await readJson("src/dx/devcontainer-feature.json");
+const feature = await readJson("src/developer-setup/devcontainer-feature.json");
 const renovate = await readJson("renovate.json");
 const releaseConfig = await readJson("release-please-config.json");
 const releaseManifest = await readJson(".release-please-manifest.json");
 const version = (await readFile("version.txt", "utf8")).trim();
-const install = await readFile("src/dx/install.sh", "utf8");
+const install = await readFile("src/developer-setup/install.sh", "utf8");
 const taskfile = await readFile("Taskfile.yml", "utf8");
 const featureTest = await readFile("scripts/feature-test.sh", "utf8");
 const readme = await readFile("README.md", "utf8");
@@ -18,7 +18,7 @@ const releasePleaseWorkflow = await readFile(
 );
 const semverPattern = /^(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)$/;
 
-assert.equal(feature.id, "dx");
+assert.equal(feature.id, "developer-setup");
 assert.match(feature.version, semverPattern);
 assert.equal(feature.version, version);
 assert.equal(feature.version, releaseManifest["."]);
@@ -89,7 +89,7 @@ assert.equal(releaseConfig.packages["."]["version-file"], "version.txt");
 assert.deepEqual(releaseConfig.packages["."]["extra-files"], [
   {
     type: "json",
-    path: "src/dx/devcontainer-feature.json",
+    path: "src/developer-setup/devcontainer-feature.json",
     jsonpath: "$.version",
   },
 ]);
@@ -100,5 +100,5 @@ assert.match(releaseWorkflow, /features-namespace: "gildraen\/dx-dev-feature"/);
 assert.match(releasePleaseWorkflow, /RELEASE_PLEASE_APP_CLIENT_ID/);
 assert.match(releasePleaseWorkflow, /RELEASE_PLEASE_APP_PRIVATE_KEY/);
 assert.match(releasePleaseWorkflow, /reusable-release-please\.yml@[0-9a-f]{40} # 0\.2\.0/);
-assert.ok(readme.includes("ghcr.io/gildraen/dx-dev-feature/dx:1"));
+assert.ok(readme.includes("ghcr.io/gildraen/dx-dev-feature/developer-setup:1"));
 assert.ok(readme.includes("GHCR creates new Feature and collection packages as private"));
