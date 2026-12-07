@@ -31,7 +31,7 @@ jobs:
         with:
           publish-features: "true"
           base-path-to-features: "./src"
-          features-namespace: "gildraen/dx"
+          features-namespace: "gildraen/dx-dev-feature"
           generate-docs: "false"
           disable-repo-tagging: "true"
           devcontainer-cli-version: "0.88.0"

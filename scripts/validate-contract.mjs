@@ -96,9 +96,9 @@ assert.deepEqual(releaseConfig.packages["."]["extra-files"], [
 assert.match(releaseWorkflow, /on:\n  release:\n    types:\n      - published/);
 assert.doesNotMatch(releaseWorkflow, /FEATURE_PUBLISH_ENABLED/);
 assert.match(releaseWorkflow, /test "\$RELEASE_TAG" = "\$feature_version"/);
-assert.match(releaseWorkflow, /features-namespace: "gildraen\/dx"/);
+assert.match(releaseWorkflow, /features-namespace: "gildraen\/dx-dev-feature"/);
 assert.match(releasePleaseWorkflow, /RELEASE_PLEASE_APP_CLIENT_ID/);
 assert.match(releasePleaseWorkflow, /RELEASE_PLEASE_APP_PRIVATE_KEY/);
 assert.match(releasePleaseWorkflow, /reusable-release-please\.yml@[0-9a-f]{40} # 0\.2\.0/);
-assert.ok(readme.includes("ghcr.io/gildraen/dx/dx:1"));
-assert.ok(readme.includes("Manage Actions access"));
+assert.ok(readme.includes("ghcr.io/gildraen/dx-dev-feature/dx:1"));
+assert.ok(readme.includes("GHCR creates new Feature and collection packages as private"));
