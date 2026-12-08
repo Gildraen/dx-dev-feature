@@ -54,7 +54,9 @@ Release Please requires the repository variable
 Feature publication runs for a matching published GitHub Release and publishes
 to the `dx-dev-feature` namespace. The first release `1.6.0` created a GitHub
 Release but failed while pushing to the old `dx` namespace. A `fix:` commit for
-this namespace correction will make Release Please propose `1.6.1`.
+this namespace correction will be handled by Release Please according to the
+merged Conventional Commit; review its generated version before merging the
+release PR.
 GHCR creates new Feature and collection packages as private. After the first
 successful publish, an owner must make both packages public for anonymous pulls;
 changing a package to public is irreversible.
