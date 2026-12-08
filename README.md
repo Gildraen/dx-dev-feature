@@ -1,19 +1,18 @@
 # DX Dev Feature
 
-This repository owns the source and release automation for the `dx` Dev
+This repository owns the source and release automation for the `developer-setup` Dev
 Container Feature previously maintained in `Gildraen/dx`. The `Gildraen/dx`
 repository can remain the documentation catalog; `dx-agents` and `dx-tools`
 remain the canonical sources for their respective resources.
 
 ## Feature
 
-The Feature keeps its existing OCI reference so current consumers do not need
-an immediate lockfile migration:
+The Feature ID is `developer-setup`; it is published in this repository's OCI namespace:
 
 ```json
 {
   "features": {
-    "ghcr.io/gildraen/dx/dx:1": {}
+    "ghcr.io/gildraen/dx-dev-feature/developer-setup:1": {}
   }
 }
 ```
@@ -22,6 +21,11 @@ It installs the existing Node, GitHub CLI, Task, and package baseline, then
 fetches the released `dx-agents` and `dx-tools` snapshots pinned by tag and
 commit SHA. The resources are installed under `/opt/dx`; `dx-mcp`, the Task
 commands, and the `DX_*` environment variables remain available as before.
+
+The previous package `ghcr.io/gildraen/dx/dx` remains available for existing
+consumers during migration. The known consumers, `dx-agents` and
+`renovate-config`, must update their Feature references and lockfiles only after
+the new Feature and collection packages are published and public.
 
 The Feature sets `GH_CONFIG_DIR` to `.devcontainer/.gh` through a bind mount.
 Add `.devcontainer/.gh/` to the consuming repository's `.gitignore` and never
@@ -47,8 +51,12 @@ The root Taskfile includes the published `dx-tools` Taskfile for the
 
 Release Please requires the repository variable
 `RELEASE_PLEASE_APP_CLIENT_ID` and secret `RELEASE_PLEASE_APP_PRIVATE_KEY`.
-Feature publication runs for a matching published GitHub Release. Before
-creating the first release, grant `Gildraen/dx-dev-feature` the Write role under
-**Manage Actions access** for the existing `dx` Feature and collection
-packages. The package is already public; if a new package is ever created,
-GHCR makes it private by default and changing it to public is irreversible.
+Feature publication runs for a matching published GitHub Release and publishes
+to the `dx-dev-feature` namespace. The first release `1.6.0` created a GitHub
+Release but failed while pushing to the old `dx` namespace. A `fix:` commit for
+this namespace correction will be handled by Release Please according to the
+merged Conventional Commit; review its generated version before merging the
+release PR.
+GHCR creates new Feature and collection packages as private. After the first
+successful publish, an owner must make both packages public for anonymous pulls;
+changing a package to public is irreversible.

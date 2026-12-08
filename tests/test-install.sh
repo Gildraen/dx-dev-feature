@@ -28,7 +28,7 @@ done
 
 agents_commit="$(git -C "$workdir/upstream/agents" rev-parse HEAD)"
 tools_commit="$(git -C "$workdir/upstream/tools" rev-parse HEAD)"
-node - "$repo_root/src/dx/install.sh" "$workdir/feature/install.sh" "$agents_commit" "$tools_commit" <<'EOF'
+node - "$repo_root/src/developer-setup/install.sh" "$workdir/feature/install.sh" "$agents_commit" "$tools_commit" <<'EOF'
 const fs = require('node:fs');
 const [sourcePath, targetPath, agentsCommit, toolsCommit] = process.argv.slice(2);
 let source = fs.readFileSync(sourcePath, 'utf8');
@@ -39,7 +39,7 @@ for (const [component, commit] of [['agents', agentsCommit], ['tools', toolsComm
 }
 fs.writeFileSync(targetPath, source);
 EOF
-cp "$repo_root/src/dx/dx-mcp" "$workdir/feature/dx-mcp"
+cp "$repo_root/src/developer-setup/dx-mcp" "$workdir/feature/dx-mcp"
 
 export GIT_CONFIG_NOSYSTEM=1 GIT_CONFIG_GLOBAL=/dev/null GIT_ALLOW_PROTOCOL=file
 export GIT_CONFIG_COUNT=2

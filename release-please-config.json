@@ -11,7 +11,7 @@
       "extra-files": [
         {
           "type": "json",
-          "path": "src/dx/devcontainer-feature.json",
+          "path": "src/developer-setup/devcontainer-feature.json",
           "jsonpath": "$.version"
         }
       ]

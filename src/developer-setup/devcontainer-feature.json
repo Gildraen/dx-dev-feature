@@ -1,8 +1,8 @@
 {
-  "id": "dx",
+  "id": "developer-setup",
   "version": "1.6.0",
-  "name": "Gildraen DX",
-  "description": "Installs the shared Gildraen development tools and agent resources.",
+  "name": "Gildraen DX Developer Setup",
+  "description": "Installs the shared Gildraen developer tools and agent resources.",
   "documentationURL": "https://github.com/Gildraen/dx-dev-feature",
   "options": {},
   "customizations": {
