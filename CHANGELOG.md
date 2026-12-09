@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.7.1](https://github.com/Gildraen/dx-dev-feature/compare/1.7.0...1.7.1) (2026-12-09)
+
+
+### Bug Fixes
+
+* align Taskfile tag with tools release ([#5](https://github.com/Gildraen/dx-dev-feature/issues/5)) ([f1882ef](https://github.com/Gildraen/dx-dev-feature/commit/f1882efc9e83a5f40060546e255f3a7d9449cee9))
+
 ## [1.7.0](https://github.com/Gildraen/dx-dev-feature/compare/1.6.0...1.7.0) (2026-12-08)
 
 
