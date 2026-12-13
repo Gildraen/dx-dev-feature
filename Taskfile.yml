@@ -2,7 +2,7 @@ version: '3'
 
 includes:
   tools:
-    taskfile: https://github.com/Gildraen/dx-tools/raw/340e66482239419544ed405079bce4e8395dbc6e/taskfiles/base.yml # 0.2.0
+    taskfile: https://github.com/Gildraen/dx-tools/raw/af1521e7aae4f84c22b3c7db17c890a05dcd815f/taskfiles/base.yml # 0.3.0
 
 tasks:
   default:
