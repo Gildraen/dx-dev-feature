@@ -20,10 +20,10 @@
       "resolved": "ghcr.io/devcontainers/features/node@sha256:20ac718cc67e7999a9d3fbb8387f1a3a5d53ecbd41fe7c075ebadb8e9b431b17",
       "integrity": "sha256:20ac718cc67e7999a9d3fbb8387f1a3a5d53ecbd41fe7c075ebadb8e9b431b17"
     },
-    "ghcr.io/gildraen/dx-dev-feature/developer-setup:1.7.1": {
-      "version": "1.7.1",
-      "resolved": "ghcr.io/gildraen/dx-dev-feature/developer-setup@sha256:94212911953b007e8da84de64694c7d1d09a698cc8d740b8fd9e8a4928a79355",
-      "integrity": "sha256:94212911953b007e8da84de64694c7d1d09a698cc8d740b8fd9e8a4928a79355",
+    "ghcr.io/gildraen/dx-dev-feature/developer-setup:1.8.0": {
+      "version": "1.8.0",
+      "resolved": "ghcr.io/gildraen/dx-dev-feature/developer-setup@sha256:7c22d0ecd71effedf4c1b11b36565323eda1e9ee4235de6020985bd88f7b28ee",
+      "integrity": "sha256:7c22d0ecd71effedf4c1b11b36565323eda1e9ee4235de6020985bd88f7b28ee",
       "dependsOn": [
         "ghcr.io/devcontainers/features/node:2",
         "ghcr.io/devcontainers/features/github-cli:1",
