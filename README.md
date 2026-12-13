@@ -53,6 +53,14 @@ commit that directory: it contains local GitHub CLI authentication state.
 
 ## Maintenance
 
+This repository consumes `dx-agents` as the pinned Git submodule at
+`.devcontainer/components/agents`. Its Dev Container initializes submodules
+before creation, points `DX_AGENTS_HOME` to that checkout, and configures VS Code
+agent and skill locations. Outside the Dev Container, initialize it with
+`git submodule update --init --recursive` before using the shared bootstrap in
+`AGENTS.md`. The Feature's bundled snapshots remain available to its consumers;
+this repository's `remoteEnv` selects the submodule for its own agent sessions.
+
 The repository's Dev Container uses a published `developer-setup` version.
 Changes to the Feature source are exercised separately with `task feature:test`
 and reach this Dev Container after a new release and reference update. The

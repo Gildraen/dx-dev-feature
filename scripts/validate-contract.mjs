@@ -3,6 +3,7 @@ import { readFile } from "node:fs/promises";
 
 const readJson = async (path) => JSON.parse(await readFile(path, "utf8"));
 const feature = await readJson("src/developer-setup/devcontainer-feature.json");
+const devcontainer = await readJson(".devcontainer/devcontainer.json");
 const renovate = await readJson("renovate.json");
 const releaseConfig = await readJson("release-please-config.json");
 const releaseManifest = await readJson(".release-please-manifest.json");
@@ -18,6 +19,23 @@ const releasePleaseWorkflow = await readFile(
 );
 const semverPattern = /^(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)$/;
 
+assert.equal(devcontainer.initializeCommand, "git submodule update --init --recursive");
+assert.equal(
+  devcontainer.remoteEnv.DX_AGENTS_HOME,
+  "${containerWorkspaceFolder}/.devcontainer/components/agents",
+);
+assert.equal(
+  devcontainer.customizations.vscode.settings["chat.agentFilesLocations"][
+  ".devcontainer/components/agents/agents"
+  ],
+  true,
+);
+assert.equal(
+  devcontainer.customizations.vscode.settings["chat.agentSkillsLocations"][
+  ".devcontainer/components/agents/skills"
+  ],
+  true,
+);
 assert.equal(feature.id, "developer-setup");
 assert.match(feature.version, semverPattern);
 assert.equal(feature.version, version);
