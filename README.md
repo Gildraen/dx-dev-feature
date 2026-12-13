@@ -53,6 +53,12 @@ commit that directory: it contains local GitHub CLI authentication state.
 
 ## Maintenance
 
+The repository's Dev Container uses a published `developer-setup` version.
+Changes to the Feature source are exercised separately with `task feature:test`
+and reach this Dev Container after a new release and reference update. The
+Feature test requires Docker, which this Dev Container does not configure; run
+it in an environment with Docker access.
+
 `renovate.json` extends the shared Gildraen preset. It updates the tagged
 agent/tool snapshots, GitHub Actions pins, Dev Container Features, the pinned
 Dev Container CLI used by tests, and the SHA-pinned `dx-tools` Taskfile include.
