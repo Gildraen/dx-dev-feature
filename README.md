@@ -22,6 +22,26 @@ fetches the released `dx-agents` and `dx-tools` snapshots pinned by tag and
 commit SHA. The resources are installed under `/opt/dx`; `dx-mcp`, the Task
 commands, and the `DX_*` environment variables remain available as before.
 
+For VS Code Dev Containers, the Feature supplies defaults for the Local chat
+harness and sets `chat.permissions.default` to `autopilot`. In the Local
+harness, Autopilot automatically approves tool calls as well as continuing
+work without further prompts. Review the workspace and available credentials
+before using it. To change the default for new chats, override
+`chat.permissions.default` in the workspace settings; changing the permission
+level in one session only affects that session. Container settings can override
+local user settings, and workspace settings or organization policies can take
+precedence over the container default.
+
+This setting does not configure Copilot harness sessions, and its behavior
+depends on the VS Code version and workspace trust. Microsoft has deprecated
+the Local harness and plans to remove it in February 2027; see its
+[migration guide](https://code.visualstudio.com/docs/agents/run/move-to-copilot).
+
+Agent and skill discovery locations depend on the consuming repository's
+layout. The Feature adds `.agents/agents`; consumers must configure any other
+locations they need. Check the effective settings and discovery in VS Code
+after creating or rebuilding the container.
+
 The previous package `ghcr.io/gildraen/dx/dx` remains available for existing
 consumers during migration. The known consumers, `dx-agents` and
 `renovate-config`, must update their Feature references and lockfiles only after

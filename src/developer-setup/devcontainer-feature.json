@@ -11,6 +11,7 @@
         "chat.defaultToCopilotHarness": false,
         "chat.editor.preferCopilotHarness": false,
         "chat.editor.localAgent.enabled": true,
+        "chat.permissions.default": "autopilot",
         "chat.agentFilesLocations": {
           ".agents/agents": true
         }
