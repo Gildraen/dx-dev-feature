@@ -4,5 +4,23 @@
   "features": {
     "ghcr.io/gildraen/dx-dev-feature/developer-setup:1.7.1": {}
   },
-  "remoteUser": "vscode"
+  "initializeCommand": "git submodule update --init --recursive",
+  "remoteUser": "vscode",
+  "remoteEnv": {
+    "DX_AGENTS_HOME": "${containerWorkspaceFolder}/.devcontainer/components/agents"
+  },
+  "customizations": {
+    "vscode": {
+      "settings": {
+        "chat.agentFilesLocations": {
+          ".agents/agents": true,
+          ".devcontainer/components/agents/agents": true
+        },
+        "chat.agentSkillsLocations": {
+          ".agents/skills": true,
+          ".devcontainer/components/agents/skills": true
+        }
+      }
+    }
+  }
 }
