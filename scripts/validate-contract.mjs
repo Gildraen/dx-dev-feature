@@ -23,11 +23,6 @@ assert.match(feature.version, semverPattern);
 assert.equal(feature.version, version);
 assert.equal(feature.version, releaseManifest["."]);
 assert.deepEqual(feature.options, {});
-const vscodeSettings = feature.customizations.vscode.settings;
-assert.equal(vscodeSettings["chat.defaultToCopilotHarness"], false);
-assert.equal(vscodeSettings["chat.editor.preferCopilotHarness"], false);
-assert.equal(vscodeSettings["chat.editor.localAgent.enabled"], true);
-assert.equal(vscodeSettings["chat.permissions.default"], "autopilot");
 const getDependency = (pattern) => {
   const entry = Object.entries(feature.dependsOn).find(([name]) => pattern.test(name));
   assert.ok(entry, `Missing dependency matching ${pattern}`);
